@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Goldi | Mi Amor</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Great+Vibes&family=Montserrat:wght@300;400&family=Playfair+Display:italic,wght@0,400;1,700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --maroon: #3d0101;
+        --deep-maroon: #1a0000;
+        --gold: #d4af37;
+        --blush: #f8c8dc;
+        --glass: rgba(255, 255, 255, 0.03);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background-color: var(--deep-maroon);
+        color: var(--blush);
+        font-family: "Montserrat", sans-serif;
+        overflow-x: hidden;
+      }
+
+      /* Subtle Ronaldo Watermark Silhouettes */
+      body::before {
+        content: "";
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: url("https://raw.githubusercontent.com/FortAwesome/Font-Awesome/6.x/svgs/solid/person-running.svg"); /* This is a placeholder for a silhouette */
+        opacity: 0.03;
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      /* LANDING PAGE */
+      #landing {
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        background: radial-gradient(circle, var(--maroon), var(--deep-maroon));
+        z-index: 1000;
+        position: fixed;
+        width: 100%;
+        transition: 1.5s ease;
+      }
+
+      .glow-btn {
+        background: transparent;
+        border: 1px solid var(--gold);
+        color: var(--gold);
+        padding: 15px 40px;
+        font-family: "Cinzel", serif;
+        letter-spacing: 2px;
+        cursor: pointer;
+        border-radius: 50px;
+        box-shadow: 0 0 15px rgba(212, 175, 55, 0.2);
+        transition: 0.5s;
+        margin-top: 20px;
+      }
+
+      .glow-btn:hover {
+        box-shadow: 0 0 30px var(--gold);
+        background: var(--gold);
+        color: var(--deep-maroon);
+      }
+
+      /* MAIN PAGE CONTENT */
+      #main-page {
+        display: none;
+        opacity: 0;
+        transition: 2s;
+      }
+
+      /* GALLERY SECTION */
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 25px;
+        padding: 80px 40px;
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+
+      .photo-card {
+        aspect-ratio: 16 / 9; /* Makes it landscape */
+        overflow: hidden;
+        border: 1px solid rgba(212, 175, 55, 0.2);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        transition: 0.6s;
+      }
+
+      .photo-card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: 0.8s;
+      }
+
+      .photo-card:hover img {
+        transform: scale(0.9);
+      }
+      .photo-card:hover {
+        box-shadow: 0 0 20px var(--gold);
+      }
+
+      /* BOUQUET SECTION */
+      .gift-box-section {
+        text-align: center;
+        padding: 100px 0;
+      }
+
+      #gift-icon {
+        font-size: 80px;
+        cursor: pointer;
+        animation: bounce 2s infinite;
+      }
+
+      #bouquet-reveal {
+        display: none;
+        transform: translateY(20px);
+        transition: 1s;
+      }
+
+      .cursive-title {
+        font-family: "Great Vibes", cursive;
+        font-size: 4rem;
+        color: var(--gold);
+        margin-top: 20px;
+      }
+
+      /* INTERACTIVE FLOWERS */
+      .flower-arrangement {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 40px;
+        padding: 50px;
+      }
+
+      .flower {
+        cursor: pointer;
+        transition: 0.4s;
+        text-align: center;
+      }
+
+      .flower.large {
+        font-size: 5rem;
+      }
+      .flower.small {
+        font-size: 3rem;
+      }
+      .flower:hover {
+        transform: scale(1.2);
+        filter: drop-shadow(0 0 15px var(--gold));
+      }
+
+      /* LOVE LETTER */
+      .letter-card {
+        max-width: 800px;
+        margin: 100px auto;
+        background: #fffcf5;
+        color: #2d0202;
+        padding: 80px;
+        border: 8px double var(--gold);
+        position: relative;
+        box-shadow: 0 0 50px rgba(0, 0, 0, 0.5);
+      }
+
+      .letter-card h3 {
+        font-family: "Playfair Display", serif;
+        font-style: italic;
+        font-size: 2.5rem;
+      }
+
+      /* JOURNEY BOX */
+      .journey-trigger {
+        width: 300px;
+        margin: 50px auto;
+        padding: 30px;
+        border: 1px solid var(--gold);
+        text-align: center;
+        cursor: pointer;
+        background: var(--glass);
+      }
+
+      #journey-content {
+        max-width: 700px;
+        margin: 0 auto;
+        display: none;
+        padding: 40px;
+      }
+
+      .timeline-item {
+        margin-bottom: 30px;
+        padding: 20px;
+        border-left: 2px solid var(--gold);
+        opacity: 0;
+        transform: translateY(20px);
+        transition: 1s;
+      }
+
+      .timeline-item.active {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* PROMISE BOX */
+      .promise-section {
+        background: radial-gradient(circle, var(--maroon), transparent);
+        padding: 150px 20px;
+        text-align: center;
+      }
+
+      #answer-display {
+        display: none;
+        font-family: "Great Vibes", cursive;
+        font-size: 3rem;
+        color: var(--gold);
+        margin-top: 40px;
+        animation: heartBeat 1.5s infinite;
+      }
+
+      @keyframes bounce {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-20px);
+        }
+      }
+      @keyframes heartBeat {
+        0% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.1);
+        }
+        100% {
+          transform: scale(1);
+        }
+      }
+
+      /* Message Popup Styles */
+      #sms-popup {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background: white;
+        color: #333;
+        padding: 30px;
+        border-radius: 20px;
+        box-shadow: 0 0 100px #000;
+        z-index: 2000;
+        display: none;
+        text-align: center;
+        border: 4px solid var(--gold);
+      }
+    </style>
+  </head>
+  <body>
+    <div id="landing">
+      <h2 style="font-family: &quot;Cinzel&quot;; letter-spacing: 4px">
+        HIMESH
+      </h2>
+      <p style="margin: 20px 0">Are you interested in a surprise?</p>
+      <button class="glow-btn" onclick="unlock()">Click to Open</button>
+    </div>
+
+    <div id="main-page">
+      <div class="gallery-grid">
+        <div class="photo-card">
+          <img src="p.jpeg" />
+        </div>
+        <div class="photo-card">
+          <img src="pic2.jpeg" />
+        </div>
+        <div class="photo-card">
+          <img src="pic3.jpeg" />
+        </div>
+        <div class="photo-card">
+          <img src="pic4.jpeg" />
+        </div>
+        <div class="photo-card">
+          <img src="pic5.jpeg" />
+        </div>
+        <div class="photo-card">
+          <img src="pic6.jpeg" />
+        </div>
+      </div>
+
+      <div class="gift-box-section">
+        <div id="gift-icon" onclick="openBouquet()">🎁</div>
+        <div id="bouquet-reveal">
+          <img src="pic1.jpeg" width="250" />
+          <h2 class="cursive-title">Goldi, I Love You ❤️</h2>
+        </div>
+      </div>
+
+      <div class="flower-arrangement">
+        <div
+          class="flower small"
+          onclick="
+            sms(
+              'Sunflower: Like a sunflower, my life turns toward you for light.',
+            )
+          "
+        >
+          🌻
+        </div>
+        <div
+          class="flower small"
+          onclick="sms('Tulip: You are my love and my favorite adventure.')"
+        >
+          🌷
+        </div>
+        <div
+          class="flower large"
+          onclick="
+            sms(
+              'White Rose: You are my peace, my sanctuary, and my purest joy.',
+            )
+          "
+        >
+          🤍
+        </div>
+        <div
+          class="flower small"
+          onclick="
+            sms('Red Rose: Every beat of my heart belongs to you, Himesh.')
+          "
+        >
+          🌹
+        </div>
+        <div
+          class="flower small"
+          onclick="
+            sms('Lotus: Our love rises beautifully above everything else.')
+          "
+        >
+          🪷
+        </div>
+      </div>
+
+      <div class="letter-card">
+        <h3>My Dear Goldi,</h3>
+        <p style="margin-top: 30px; line-height: 2; font-size: 1.1rem;">
+  I don’t even know how to explain what you are in my life. You are truly the best thing that ever happened to me. From the very first moment I saw you, I felt something I had never felt before. I got lost in your eyes the first time I looked at them… and since then, I still find myself staring at them every chance I get. You feel like the most beautiful gift Mahadev has given me. In front of you, all my anger and stubbornness just fade away. When I’m with you, I feel a kind of peace that I can’t find anywhere else. Being close to you makes everything feel calmer, lighter, better.
+</p>
+
+<p style="line-height: 2; font-size: 1.1rem;">
+  I want to spend my whole life with you. I want to stay by your side, always. I may never be able to protect you the way a mother does, but I promise I will always try my best to take care of my precious boy, to hold you close, to support you, and to never let you feel alone.
+</p>
+
+<p style="line-height: 2; font-size: 1.1rem;">
+  I don’t even know how our vibes matched so perfectly, but they did — so naturally, so effortlessly. I can’t explain how happy I am when I’m with you. The way you make me laugh, the way you make me feel safe, the way everything just feels right… it’s something words can’t fully describe.
+</p>
+
+<p style="line-height: 2; font-size: 1.1rem;">
+  All I truly want to say is this — I love you deeply, endlessly, and with all my heart. Thank you for loving me with such patience and depth. Every moment we share is a memory I hold closer than anything else. I promise to stand by you, to dream with you, and to love you more with every passing day. ❤️
+</p>
+
+        </p>
+        <div
+          style="
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 50px;
+          "
+        >
+          <!-- Small Image -->
+          <img
+            src="pic7.jpeg"
+            alt="Us"
+            style="
+              width: 200px;
+              height: 180px;
+              object-fit: cover;
+              border-radius: 12px;
+              box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            "
+          />
+
+          <!-- Forever Yours Text -->
+          <p
+            style="
+              font-family: &quot;Great Vibes&quot;;
+              font-size: 2rem;
+              margin: 0;
+            "
+          >
+            Forever Yours.
+          </p>
+        </div>
+      </div>
+
+      <div class="journey-trigger" onclick="openJourney()">
+        <h3 style="font-family: &quot;Cinzel&quot;">Our Journey ❤️</h3>
+        <p>(Click to Open)</p>
+      </div>
+
+      <div id="journey-content">
+        <div class="timeline-item">
+          <h4>Our First Outing</h4>
+          <p>19 November 2025, University Road</p>
+        </div>
+        <div class="timeline-item">
+          <h4>First Confession</h4>
+          <p>21 November – The day I asked you if You like me</p>
+        </div>
+        <div class="timeline-item">
+          <h4>First "I Love You"</h4>
+          <p>24 November, 1:05 A.M. You told me</p>
+        </div>
+        <div class="timeline-item">
+          <h4>First Bolpur Trip</h4>
+          <p>13 December 2025</p>
+          <p>The beginning of our travels together.</p>
+        </div>
+        <div class="timeline-item">
+          <h4>Second Darjeeling Trip</h4>
+          <p>31 December 2025</p>
+          <p>
+            You took me to Darjeeling, a place I had dreamed of visiting for so
+            long. Exploring the mountains with you made that dream come true. I
+            can’t fully explain how happy I felt standing beside you in the cold
+            air, laughing and walking together. That trip wasn’t just about
+            Darjeeling — it was about us, and I’ll always remember how happy my
+            heart was. ❤️
+          </p>
+        </div>
+        <div class="timeline-item">
+          <h4>Planning Our Next Trip</h4>
+          <p>Banaras awaits us...</p>
+        </div>
+        <div class="timeline-item">
+          <h4>Our Future Plans</h4>
+          <p>
+            I want to travel the whole world with you, exploring new places hand
+            in hand. I want to stay together for a lifetime and build a
+            beautiful life side by side. I want us to fulfill every dream we
+            have and make all our wishes come true — together. ❤️
+          </p>
+        </div>
+        <div class="timeline-item">
+          <h4>The Forever Promise</h4>
+          <p>Getting married and staying together forever.</p>
+        </div>
+      </div>
+
+      <div class="promise-section">
+        <h2 style="font-family: &quot;Cinzel&quot;; margin-bottom: 30px">
+          Will you hold my hand and stay beside me forever?
+        </h2>
+        <button class="glow-btn" onclick="showAnswer()">
+          Click to See My Answer
+        </button>
+        <div id="answer-display">
+          Yes, I will stay with you forever, no matter what. ❤️
+        </div>
+      </div>
+    </div>
+
+    <div id="sms-popup">
+      <p
+        id="sms-text"
+        style="font-family: &quot;Montserrat&quot;; font-weight: bold"
+      ></p>
+      <button
+        onclick="closeSms()"
+        style="
+          margin-top: 20px;
+          border: none;
+          background: var(--gold);
+          color: white;
+          padding: 10px 20px;
+          border-radius: 10px;
+          cursor: pointer;
+        "
+      >
+        Close
+      </button>
+    </div>
+
+    <script>
+      function unlock() {
+        document.getElementById("landing").style.opacity = "0";
+        setTimeout(() => {
+          document.getElementById("landing").style.display = "none";
+          const main = document.getElementById("main-page");
+          main.style.display = "block";
+          setTimeout(() => (main.style.opacity = "1"), 100);
+        }, 1500);
+      }
+
+      function openBouquet() {
+        document.getElementById("gift-icon").style.display = "none";
+        document.getElementById("bouquet-reveal").style.display = "block";
+      }
+
+      function sms(msg) {
+        document.getElementById("sms-text").innerText = msg;
+        document.getElementById("sms-popup").style.display = "block";
+      }
+
+      function closeSms() {
+        document.getElementById("sms-popup").style.display = "none";
+      }
+
+      function openJourney() {
+        document.getElementById("journey-content").style.display = "block";
+        const items = document.querySelectorAll(".timeline-item");
+        items.forEach((item, index) => {
+          setTimeout(() => item.classList.add("active"), index * 300);
+        });
+      }
+
+      function showAnswer() {
+        document.getElementById("answer-display").style.display = "block";
+        window.scrollTo(0, document.body.scrollHeight);
+      }
+    </script>
+  </body>
+</html>
